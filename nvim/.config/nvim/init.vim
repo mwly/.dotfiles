@@ -35,7 +35,7 @@ autocmd FileType markdown setlocal spell
 
 augroup highlight_yank
     autocmd!
-    autocmd TextYankPost * silent! lua require'vim.highlight'.on_yank("IncSearch", 1000)
+    autocmd TextYankPost * silent! lua vim.hl.on_yank({higroup = "IncSearch", timeout = 1000})
 augroup END
 
 "######################################################### KEYMAP Vim----
@@ -101,7 +101,7 @@ Plug 'ThePrimeagen/harpoon'
 Plug 'preservim/nerdtree'
 Plug 'nvim-telescope/telescope.nvim'
 Plug 'mbbill/undotree'
-Plug 'Chiel92/vim-autoformat'
+Plug 'vim-autoformat/vim-autoformat'
 Plug 'nvim-lualine/lualine.nvim'
 Plug 'folke/which-key.nvim'
 " Plug 'honza/vim-snippets'
@@ -121,7 +121,7 @@ Plug 'eandrju/cellular-automaton.nvim'
 "-- performance bullshit for extension dev
 Plug 'nvim-lua/plenary.nvim'
 " If you want to have icons in your statusline choose one of these
-Plug 'kyazdani42/nvim-web-devicons'
+Plug 'nvim-tree/nvim-web-devicons'
 
 call plug#end()            " required
 filetype plugin indent on    " required
@@ -151,6 +151,9 @@ nnoremap <leader>fh <cmd>Telescope help_tags prompt_prefix=🔍<cr>
 let g:vimwiki_list = [{'path': '~/vimwiki/','syntax': 'markdown', 'ext': '.md'}]
 let g:vimwiki_ext2syntax = {'.md': 'markdown'}
 let g:vimwiki_markdown_link_ext = 1
+" keine globalen <leader>w-Mappings (kollidieren mit harpoon); Mappings in Wiki-Buffern bleiben aktiv
+" Wiki öffnen per :VimwikiIndex
+let g:vimwiki_key_mappings = { 'global': 0 }
 
 "----Nerdtree----
 nnoremap <leader>n :NERDTree<CR>
