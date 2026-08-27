@@ -1,17 +1,17 @@
-# AGENTS.md
+# CLAUDE.md
 
 This file provides context for AI agents working with this dotfiles repository.
 
 ## Repository Overview
 
-Personal dotfiles for @mwly, managed with [GNU Stow](https://www.gnu.org/software/stow/) on Manjaro Linux.
+Personal dotfiles for @mwly, managed with [GNU Stow](https://www.gnu.org/software/stow/). Used on Manjaro and Debian/Ubuntu machines.
 
 ## Structure
 
 ```
 .dotfiles/
 ├── nvim/           # Neovim configuration
-├── profile/        # Shell configuration (zsh)
+├── profile/        # Shell configuration (.bashrc, .zshrc, .profile)
 ├── alacritty/      # Alacritty terminal emulator
 ├── starship/       # Starship prompt
 └── fonts/          # Custom fonts (ComicMono Nerd Font)
@@ -39,11 +39,14 @@ Example: `nvim/.config/nvim/` symlinks to `~/.config/nvim/`
 
 Key plugins: Telescope, Harpoon, Fugitive, vim-go, vimtex, Treesitter, Lualine
 
-### Shell (`profile/.zshrc`)
+### Shell (`profile/`)
 
-- Base: Manjaro zsh config with oh-my-zsh
-- Prompt: Starship (initialized at end of .zshrc)
+- `.bashrc`: Manjaro-style base, plus history settings, `ll`/`la`/`l`/`alert`/`vpn2vlan` aliases, sources `~/.bash_aliases` if present
+- `.zshrc`: sources Manjaro zsh config if present (no oh-my-zsh)
+- `.profile`: login shell, sources `.bashrc` under bash, sets up PATH
+- Prompt: Starship in both shells
 - Editor: nvim
+- PATH additions: `~/go/bin`, `~/.config/scripts`, `~/.local/bin`, `~/.opencode/bin`, cargo (`~/.cargo/env`, only if present)
 
 ### Alacritty (`alacritty/.config/alacritty/`)
 

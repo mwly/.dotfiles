@@ -1,6 +1,6 @@
 # .dotfiles
 
-These are the dotfiles that it back up here
+These are my dotfiles, managed with GNU Stow. Used on Manjaro and Debian/Ubuntu.
 
 @mwly 
 
@@ -8,9 +8,13 @@ use stow <Dir> to install the path one path above
 eg.   ~/dotfiles/nvim/.config/...  ->  ~/.config/...
 
 
-# Shell zsh configured with oh my zsh
-install oh my zsh first
+# Shell
+`profile/` contains `.bashrc`, `.zshrc` and `.profile`. Both shells use the
+[starship](https://starship.rs) prompt (`starship/`), no oh-my-zsh needed.
 
+install starship
+
+Optional for zsh: `zsh-autosuggestions`, `zsh-syntax-highlighting`
 
 
 # nvim install prequisites

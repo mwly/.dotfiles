@@ -137,7 +137,31 @@ ex ()
 }
 
 
+# history
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+
+# ls aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# notify after long running commands: sleep 10; alert
+alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+
+alias vpn2vlan='sudo openvpn --config ~/OpenVPN/config/kit-vpn2vlan/kit-vpn2vlan.ovpn'
+
+[ -f ~/.bash_aliases ] && . ~/.bash_aliases
+
+export EDITOR=nvim
+
 export PATH=~/go/bin:$PATH
 export PATH=~/.config/scripts:$PATH
+export PATH=~/.local/bin:$PATH
+export PATH=~/.opencode/bin:$PATH
 
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# LASTLY start starship
+command -v starship >/dev/null && eval "$(starship init bash)"
