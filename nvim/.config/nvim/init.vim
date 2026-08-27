@@ -123,6 +123,9 @@ Plug 'nvim-lua/plenary.nvim'
 " If you want to have icons in your statusline choose one of these
 Plug 'nvim-tree/nvim-web-devicons'
 
+" markdown rendering in buffer (needs treesitter markdown + markdown_inline)
+Plug 'MeanderingProgrammer/render-markdown.nvim'
+
 call plug#end()            " required
 filetype plugin indent on    " required
 

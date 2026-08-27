@@ -1,4 +1,4 @@
-local parsers = { "javascript", "markdown", "typescript", "c", "lua", "rust", "latex" }
+local parsers = { "javascript", "markdown", "markdown_inline", "typescript", "c", "lua", "rust", "latex" }
 
 require("nvim-treesitter").setup()
 
@@ -7,7 +7,7 @@ require("nvim-treesitter").install(parsers)
 
 -- Highlighting aktivieren (Ersatz für highlight.enable)
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = parsers,
+  pattern = vim.list_extend({ "vimwiki" }, parsers),
   callback = function()
     vim.treesitter.start()
   end,
