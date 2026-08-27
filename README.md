@@ -7,6 +7,34 @@ These are my dotfiles, managed with GNU Stow. Used on Manjaro and Debian/Ubuntu.
 use stow <Dir> to install the path one path above
 eg.   ~/dotfiles/nvim/.config/...  ->  ~/.config/...
 
+| dir         | what                                                      |
+|-------------|-----------------------------------------------------------|
+| `nvim`      | neovim                                                    |
+| `profile`   | `.bashrc`, `.zshrc`, `.profile`, `.inputrc`               |
+| `starship`  | prompt                                                    |
+| `alacritty` | terminal (Manjaro)                                        |
+| `git`       | `.gitconfig`                                              |
+| `glow`      | markdown viewer                                           |
+| `opencode`  | opencode config (`npm install` in `~/.config/opencode` afterwards) |
+| `claude`    | Claude Code settings + global skills (also read by opencode) |
+| `gnome`     | dconf dumps, not stowed: `gnome/load.sh` (see below)     |
+| `fonts`     | ComicMono Nerd Font (free). Comic Code (paid) is NOT here, copy it to `~/.local/share/fonts/` manually |
+
+# Agent skills
+Global skills live in `claude/.claude/skills/<name>/SKILL.md`. Both Claude Code
+and opencode load `~/.claude/skills/`, so this is the single place for them.
+Agents and MCP servers are tool-specific (`~/.claude/agents` vs
+`~/.config/opencode/agents`, `settings.json` vs `opencode.jsonc`).
+
+# GNOME (PaperWM, keybindings, Ptyxis)
+Install first: PaperWM (extensions.gnome.org or `gext install paperwm@paperwm.github.com`),
+Ptyxis, and the fonts. Then `gnome/load.sh`. If PaperWM keybindings do not
+take effect: `gnome-extensions disable paperwm@paperwm.github.com && gnome-extensions enable paperwm@paperwm.github.com`.
+
+Lives in dconf, not in files. `gnome/dump.sh` writes the current settings to
+`gnome/*.dconf`, `gnome/load.sh` restores them. Disable/enable PaperWM after
+loading. Workspace names/uuids and PaperWM's restore-state are excluded.
+
 
 # Shell
 `profile/` contains `.bashrc`, `.zshrc` and `.profile`. Both shells use the
@@ -60,11 +88,14 @@ install ripgrep
 
 
 
-## GNOME REMAPs not done in this config yet but i am so used to it:
-Super + h: focus on next window to left
-Super + l: focus on next window to right
-Super + j: move to next lower workspace
-Super + k: move to next upper workspace
+## GNOME / PaperWM bindings (see gnome/paperwm.dconf)
+* Super + h/l: focus window left/right
+* Super + j/k: workspace down/up
+* Super + Shift + h/j/k/l: switch monitor
+* Super + Ctrl + Shift + h/j/k/l: move window to monitor
+* Super + w: take window
+* Super + q: close window
+* Super + t: terminal
 
 
 ToDo: 

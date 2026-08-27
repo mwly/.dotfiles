@@ -1,1 +1,5 @@
 nvim/.config/nvim/plugged/
+node_modules/
+package-lock.json
+bun.lock
+fonts/.local/

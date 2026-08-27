@@ -1,0 +1,5 @@
+# Das ist Gits benutzerspezifische Konfigurationsdatei.
+[user]
+# Bitte passen Sie die folgenden Zeilen an und kommentieren Sie diese aus:
+	name = Moritz Dorn
+	email = moritz.dorn@kit.edu

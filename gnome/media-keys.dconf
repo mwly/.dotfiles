@@ -1,0 +1,5 @@
+# /org/gnome/settings-daemon/plugins/media-keys/
+[/]
+rotate-video-lock-static=@as []
+screensaver=@as []
+terminal=['<Super>t']

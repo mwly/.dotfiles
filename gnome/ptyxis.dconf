@@ -1,0 +1,10 @@
+# /org/gnome/Ptyxis/
+[/]
+default-profile-uuid='d478bdf3aed20667fec428516a4d5740'
+font-name='ComicCodeLigatures Nerd Font Mono Medium Italic 10'
+profile-uuids=['d478bdf3aed20667fec428516a4d5740']
+use-system-font=true
+window-size=(uint32 80, uint32 37)
+
+[Profiles/d478bdf3aed20667fec428516a4d5740]
+palette='Gruvbox Material'

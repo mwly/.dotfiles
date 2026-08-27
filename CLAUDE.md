@@ -11,9 +11,14 @@ Personal dotfiles for @mwly, managed with [GNU Stow](https://www.gnu.org/softwar
 ```
 .dotfiles/
 ├── nvim/           # Neovim configuration
-├── profile/        # Shell configuration (.bashrc, .zshrc, .profile)
-├── alacritty/      # Alacritty terminal emulator
+├── profile/        # Shell configuration (.bashrc, .zshrc, .profile, .inputrc)
+├── alacritty/      # Alacritty terminal emulator (Manjaro machine)
 ├── starship/       # Starship prompt
+├── git/            # .gitconfig
+├── glow/           # glow markdown viewer
+├── opencode/       # opencode config (opencode.jsonc, package.json)
+├── claude/         # Claude Code settings.json + global skills
+├── gnome/          # dconf dumps (PaperWM, keybindings, Ptyxis) + load.sh/dump.sh — NOT stowed
 └── fonts/          # Custom fonts (ComicMono Nerd Font)
 ```
 
@@ -53,6 +58,18 @@ Key plugins: Telescope, Harpoon, Fugitive, vim-go, vimtex, Treesitter, Lualine
 - Config format: TOML (`alacritty.toml`)
 - Font: ComicMono Nerd Font, 12pt
 - Opacity: 50% with blur
+
+### Agent configs (`claude/`, `opencode/`)
+
+- Global skills: `claude/.claude/skills/<name>/SKILL.md` — read by both Claude Code and opencode (opencode also scans `~/.claude/skills/`). Put new global skills here, not in `~/.config/opencode/skills/`.
+- Agents and MCP servers are per tool: `~/.claude/agents` / `settings.json` vs `~/.config/opencode/agents` / `opencode.jsonc`.
+- `opencode/`: `node_modules/` and lockfiles are gitignored; run `npm install` in `~/.config/opencode` after stowing.
+
+### GNOME (`gnome/`)
+
+- Not a stow package. `dump.sh` exports dconf paths to `*.dconf`, `load.sh` imports them.
+- `paperwm.dconf` excludes `[workspaces*]` (uuids) and `restore-*` keys (PaperWM save-state). Keep it that way.
+- Desktop: GNOME + PaperWM, terminal Ptyxis (Debian machine); Alacritty on Manjaro.
 
 ### Starship (`starship/.config/starship.toml`)
 
