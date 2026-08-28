@@ -37,6 +37,7 @@ export PATH=~/go/bin:$PATH
 export PATH=~/.config/scripts:$PATH
 export PATH=~/.local/bin:$PATH
 export PATH=~/.opencode/bin:$PATH
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # LASTLY start starship with zsh
 command -v starship >/dev/null && eval "$(starship init zsh)"

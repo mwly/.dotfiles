@@ -40,7 +40,10 @@ loading. Workspace names/uuids and PaperWM's restore-state are excluded.
 `profile/` contains `.bashrc`, `.zshrc` and `.profile`. Both shells use the
 [starship](https://starship.rs) prompt (`starship/`), no oh-my-zsh needed.
 
-install starship
+Install [starship](https://starship.rs) (>= 1.23, the config uses the `cpp`
+module; Debian's package is older, use the install script or `cargo install starship`).
+The prompt also needs `jj` and `starship-jj` for the jj module:
+`cargo install --locked jj-cli starship-jj`
 
 Optional for zsh: `zsh-autosuggestions`, `zsh-syntax-highlighting`
 
