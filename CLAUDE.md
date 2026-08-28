@@ -17,7 +17,7 @@ Personal dotfiles for @mwly, managed with [GNU Stow](https://www.gnu.org/softwar
 ├── git/            # .gitconfig
 ├── glow/           # glow markdown viewer
 ├── opencode/       # opencode config (opencode.jsonc, package.json)
-├── claude/         # Claude Code settings.json + global skills
+├── claude/         # Claude Code settings.json
 ├── gnome/          # dconf dumps (PaperWM, keybindings, Ptyxis) + load.sh/dump.sh — NOT stowed
 └── fonts/          # Custom fonts (ComicMono Nerd Font)
 ```
@@ -61,7 +61,7 @@ Key plugins: Telescope, Harpoon, Fugitive, vim-go, vimtex, Treesitter, Lualine
 
 ### Agent configs (`claude/`, `opencode/`)
 
-- Global skills: `claude/.claude/skills/<name>/SKILL.md` — read by both Claude Code and opencode (opencode also scans `~/.claude/skills/`). Put new global skills here, not in `~/.config/opencode/skills/`.
+- Global skills live in a separate repo: `git@github.com:Moritz-Dorn/agentic-skills.git`, cloned to `~/.skills` and stowed with `cd ~/.skills && stow claude` → `~/.claude/skills`. Add new global skills there (`claude/.claude/skills/<name>/SKILL.md`), not here and not in `~/.config/opencode/skills/`. Read by both Claude Code and opencode.
 - Agents and MCP servers are per tool: `~/.claude/agents` / `settings.json` vs `~/.config/opencode/agents` / `opencode.jsonc`.
 - `opencode/`: `node_modules/` and lockfiles are gitignored; run `npm install` in `~/.config/opencode` after stowing.
 

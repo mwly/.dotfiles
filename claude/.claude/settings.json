@@ -1,5 +1,5 @@
 {
+  "model": "opus[1m]",
   "tui": "fullscreen",
-  "theme": "dark-daltonized",
-  "model": "claude-fable-5[1m]"
+  "theme": "dark-daltonized"
 }
