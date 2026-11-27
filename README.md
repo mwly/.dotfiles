@@ -20,6 +20,59 @@ eg.   ~/dotfiles/nvim/.config/...  ->  ~/.config/...
 | `gnome`     | dconf dumps, not stowed: `gnome/load.sh` (see below)     |
 | `fonts`     | ComicMono Nerd Font (free). Comic Code (paid) is NOT here, copy it to `~/.local/share/fonts/` manually |
 
+# Software manifest
+Source of truth is `packages.yaml` (custom schema).
+
+Platforms:
+- Ubuntu (`apt`)
+- Arch (`pacman`)
+
+Required bootstrap tools:
+- `cargo`
+- `npm`
+
+Required packages (human-readable mirror of `packages.yaml`):
+- `git`
+- `stow`
+- `neovim`
+- `zsh`
+- `starship`
+- `ripgrep`
+- `fd` (`fd-find` on Ubuntu)
+- `npm`
+- `cargo` (`rust` package on Arch)
+- `jj` (install via `cargo install --locked jj-cli`)
+- `starship-jj` (install via `cargo install --locked starship-jj`)
+- `tree-sitter` (`tree-sitter-cli` package)
+
+Optional packages:
+- `zathura`
+- `glow` (manual on Ubuntu, package on Arch)
+- `alacritty`
+- `zsh-autosuggestions`
+- `zsh-syntax-highlighting`
+- `openvpn`
+- `notify-send` (`libnotify-bin` on Ubuntu, `libnotify` on Arch)
+
+Machine-specific packages:
+- `dconf` (`dconf-cli` on Ubuntu)
+- `gnome-extensions` CLI (from `gnome-shell` package)
+- `ptyxis`
+- `bash-completion`
+
+Manual installs:
+- required: `paperwm`, `comicmono-nerd-font`
+- optional: `linuxbrew`
+
+Install order:
+1. Install required distro packages and bootstrap tools.
+2. Stow dotfiles (`stow <dir>`).
+3. Install cargo packages (`jj-cli`, `starship-jj`).
+4. Run `npm install` in `~/.config/opencode`.
+5. Apply desktop settings (`gnome/load.sh`) on GNOME machines.
+
+Details (reasons, per-platform package names, source references) live in `packages.yaml`.
+
 # Agent skills
 Global skills live in `claude/.claude/skills/<name>/SKILL.md`. Both Claude Code
 and opencode load `~/.claude/skills/`, so this is the single place for them.

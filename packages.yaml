@@ -1,0 +1,231 @@
+meta:
+  version: 1
+  generated_by: manual
+  platforms:
+    - ubuntu
+    - arch
+
+policy:
+  distro_package_managers:
+    ubuntu: apt
+    arch: pacman
+  required_bootstrap_tools:
+    - cargo
+    - npm
+  manual_installs_allowed: true
+
+packages:
+  required:
+    - name: git
+      binary: git
+      install:
+        ubuntu: git
+        arch: git
+      reason: version control and Neovim git integration
+      source: git/.gitconfig
+
+    - name: stow
+      binary: stow
+      install:
+        ubuntu: stow
+        arch: stow
+      reason: dotfiles deployment mechanism
+      source: README.md
+
+    - name: neovim
+      binary: nvim
+      install:
+        ubuntu: neovim
+        arch: neovim
+      reason: main editor configured in shell and dotfiles
+      source: nvim/.config/nvim/init.vim
+
+    - name: zsh
+      binary: zsh
+      install:
+        ubuntu: zsh
+        arch: zsh
+      reason: primary interactive shell and terminal default
+      source: profile/.zshrc
+
+    - name: starship
+      binary: starship
+      install:
+        ubuntu: starship
+        arch: starship
+      reason: shell prompt for bash and zsh
+      source: starship/.config/starship.toml
+
+    - name: ripgrep
+      binary: rg
+      install:
+        ubuntu: ripgrep
+        arch: ripgrep
+      reason: Neovim search workflow (Telescope live_grep)
+      source: nvim/.config/nvim/init.vim
+
+    - name: fd
+      binary: fd
+      install:
+        ubuntu: fd-find
+        arch: fd
+      reason: fast file discovery used by terminal/editor workflows
+      source: README.md
+
+    - name: npm
+      binary: npm
+      install:
+        ubuntu: npm
+        arch: npm
+      reason: required for opencode plugin install and JS tooling
+      source: opencode/.config/opencode/package.json
+
+    - name: cargo
+      binary: cargo
+      install:
+        ubuntu: cargo
+        arch: rust
+      reason: required bootstrap tool for cargo-installed utilities
+      source: README.md
+
+    - name: jj
+      binary: jj
+      install:
+        ubuntu: cargo:jj-cli
+        arch: cargo:jj-cli
+      reason: starship prompt integration and personal VCS workflow
+      source: starship/.config/starship.toml
+
+    - name: starship-jj
+      binary: starship-jj
+      install:
+        ubuntu: cargo:starship-jj
+        arch: cargo:starship-jj
+      reason: custom Starship module for jj repositories
+      source: starship/.config/starship.toml
+
+    - name: tree-sitter
+      binary: tree-sitter
+      install:
+        ubuntu: tree-sitter-cli
+        arch: tree-sitter-cli
+      reason: documented Neovim prerequisite
+      source: README.md
+  optional:
+    - name: zathura
+      binary: zathura
+      install:
+        ubuntu: zathura
+        arch: zathura
+      reason: PDF preview backend for vimtex
+      source: nvim/.config/nvim/init.vim
+
+    - name: glow
+      binary: glow
+      install:
+        ubuntu: manual
+        arch: glow
+      reason: markdown viewer with dedicated config in dotfiles
+      source: glow/.config/glow/glow.yml
+
+    - name: alacritty
+      binary: alacritty
+      install:
+        ubuntu: alacritty
+        arch: alacritty
+      reason: terminal profile included in dotfiles
+      source: alacritty/.config/alacritty/alacritty.toml
+
+    - name: zsh-autosuggestions
+      binary: plugin
+      install:
+        ubuntu: zsh-autosuggestions
+        arch: zsh-autosuggestions
+      reason: optional zsh enhancement explicitly documented
+      source: README.md
+
+    - name: zsh-syntax-highlighting
+      binary: plugin
+      install:
+        ubuntu: zsh-syntax-highlighting
+        arch: zsh-syntax-highlighting
+      reason: optional zsh enhancement explicitly documented
+      source: README.md
+
+    - name: openvpn
+      binary: openvpn
+      install:
+        ubuntu: openvpn
+        arch: openvpn
+      reason: required by vpn helper alias
+      source: profile/.zshrc
+
+    - name: notify-send
+      binary: notify-send
+      install:
+        ubuntu: libnotify-bin
+        arch: libnotify
+      reason: required by alert alias for command notifications
+      source: profile/.zshrc
+  machine_specific:
+    - name: dconf
+      binary: dconf
+      install:
+        ubuntu: dconf-cli
+        arch: dconf
+      reason: required to load and dump GNOME settings snapshots
+      source: gnome/load.sh
+
+    - name: gnome-extensions-cli
+      binary: gnome-extensions
+      install:
+        ubuntu: gnome-shell
+        arch: gnome-shell
+      reason: required to disable/enable PaperWM after settings import
+      source: README.md
+
+    - name: ptyxis
+      binary: ptyxis
+      install:
+        ubuntu: ptyxis
+        arch: ptyxis
+      reason: GNOME terminal profile tracked via dconf
+      source: gnome/ptyxis.dconf
+
+    - name: bash-completion
+      binary: bash_completion
+      install:
+        ubuntu: bash-completion
+        arch: bash-completion
+      reason: sourced from .bashrc when available
+      source: profile/.bashrc
+
+manual:
+  required:
+    - name: paperwm
+      platform:
+        - ubuntu
+        - arch
+      install: gnome extension (extensions.gnome.org or gext)
+      reason: window manager workflow and keybindings are configured via dconf
+      source: README.md
+
+    - name: comicmono-nerd-font
+      platform:
+        - ubuntu
+        - arch
+      install: copy font files into ~/.local/share/fonts and refresh font cache
+      reason: terminal font is pinned in Alacritty config
+      source: alacritty/.config/alacritty/alacritty.toml
+
+  optional:
+    - name: linuxbrew
+      platform:
+        - ubuntu
+        - arch
+      install: manual bootstrap (Homebrew for Linux)
+      reason: shell startup currently evaluates brew shellenv
+      source: profile/.zshrc
+
+notes:
+  - nix is intentionally excluded from this manifest; separate dotfiles are used.
