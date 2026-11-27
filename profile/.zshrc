@@ -39,5 +39,8 @@ export PATH=~/.local/bin:$PATH
 export PATH=~/.opencode/bin:$PATH
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
+
 # LASTLY start starship with zsh
 command -v starship >/dev/null && eval "$(starship init zsh)"

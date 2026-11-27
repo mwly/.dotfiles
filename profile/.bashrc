@@ -161,7 +161,12 @@ export PATH=~/.config/scripts:$PATH
 export PATH=~/.local/bin:$PATH
 export PATH=~/.opencode/bin:$PATH
 
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # LASTLY start starship
 command -v starship >/dev/null && eval "$(starship init bash)"
+
+
+

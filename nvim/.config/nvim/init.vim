@@ -96,7 +96,8 @@ Plug 'tpope/vim-fugitive'
 Plug 'vimwiki/vimwiki'
 
 " visibility
-Plug 'ggandor/leap.nvim'
+" leap ist von GitHub nach Codeberg umgezogen (ggandor/leap.nvim ist leer)
+Plug 'https://codeberg.org/andyg/leap.nvim'
 Plug 'ThePrimeagen/harpoon'
 Plug 'preservim/nerdtree'
 Plug 'nvim-telescope/telescope.nvim'
@@ -122,6 +123,16 @@ Plug 'eandrju/cellular-automaton.nvim'
 Plug 'nvim-lua/plenary.nvim'
 " If you want to have icons in your statusline choose one of these
 Plug 'nvim-tree/nvim-web-devicons'
+
+"-- LSP (native, kein coc)
+Plug 'williamboman/mason.nvim'
+Plug 'williamboman/mason-lspconfig.nvim'
+Plug 'neovim/nvim-lspconfig'
+Plug 'b0o/schemastore.nvim'          " vorgefertigte JSON/YAML-Schemas (z.B. package.json, github actions, ...)
+Plug 'hrsh7th/nvim-cmp'              " Autocomplete-Engine (wird von LSP gefuettert)
+Plug 'hrsh7th/cmp-nvim-lsp'
+Plug 'hrsh7th/cmp-buffer'
+Plug 'hrsh7th/cmp-path'
 
 " markdown rendering in buffer (needs treesitter markdown + markdown_inline)
 Plug 'MeanderingProgrammer/render-markdown.nvim'
@@ -170,11 +181,7 @@ autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isT
 " fugitive
 nnoremap <leader>gg :Git<CR>
 
-"---- leap require default settings---
-"s leap forward
-"S leap backwards
-"gs leap across windows
-" lua require('leap').add_default_mappings()
+"---- leap ---- Config in after/plugin/leap.lua
 
 "----Autoformat--
 nnoremap <leader>a :Autoformat<CR>
