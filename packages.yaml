@@ -112,6 +112,30 @@ packages:
       reason: documented Neovim prerequisite
       source: README.md
   optional:
+    - name: bat
+      binary: bat
+      install:
+        ubuntu: cargo:bat
+        arch: cargo:bat
+      reason: enhanced cat replacement configured as shell alias
+      source: profile/.bashrc
+
+    - name: eza
+      binary: eza
+      install:
+        ubuntu: cargo:eza
+        arch: cargo:eza
+      reason: enhanced ls replacement configured as shell aliases
+      source: profile/.zshrc
+
+    - name: zoxide
+      binary: zoxide
+      install:
+        ubuntu: cargo:zoxide
+        arch: cargo:zoxide
+      reason: cd replacement configured via shell initialization hook
+      source: profile/.bashrc
+
     - name: zathura
       binary: zathura
       install:

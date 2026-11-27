@@ -153,6 +153,47 @@ alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo
 alias vpn2vlan='sudo openvpn --config ~/OpenVPN/config/kit-vpn2vlan/kit-vpn2vlan.ovpn'
 
 [ -f ~/.bash_aliases ] && . ~/.bash_aliases
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+command -v eza >/dev/null && alias ls='eza --group-directories-first'
+command -v eza >/dev/null && alias ll='eza -alF --group-directories-first'
+command -v eza >/dev/null && alias la='eza -A --group-directories-first'
+command -v eza >/dev/null && alias l='eza -F --group-directories-first'
+
+cat() {
+	if ! command -v bat >/dev/null; then
+		command cat "$@"
+		return
+	fi
+
+	if [ ! -t 0 ]; then
+		command cat "$@"
+		return
+	fi
+
+	for arg in "$@"; do
+		case "$arg" in
+			--)
+				break
+				;;
+			--number|--number-nonblank|--show-all|--show-ends|--show-nonprinting|--show-tabs|--squeeze-blank)
+				command cat "$@"
+				return
+				;;
+			-*)
+				short_flags="${arg#-}"
+				case "$short_flags" in
+					*[AbenstTuv]*)
+						command cat "$@"
+						return
+						;;
+				esac
+				;;
+		esac
+	done
+
+	command bat --paging=never --style=plain "$@"
+}
 
 export EDITOR=nvim
 
@@ -163,10 +204,7 @@ export PATH=~/.opencode/bin:$PATH
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"
 
 # LASTLY start starship
 command -v starship >/dev/null && eval "$(starship init bash)"
-
-
-

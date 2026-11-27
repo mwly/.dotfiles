@@ -46,6 +46,9 @@ Required packages (human-readable mirror of `packages.yaml`):
 - `tree-sitter` (`tree-sitter-cli` package)
 
 Optional packages:
+- `bat` (installed via `cargo install bat`; aliased as `cat` in shell rc)
+- `eza` (installed via `cargo install eza`; aliased as `ls`/`ll`/`la`/`l` in shell rc)
+- `zoxide` (installed via `cargo install zoxide`; initialized as `cd` in shell rc)
 - `zathura`
 - `glow` (manual on Ubuntu, package on Arch)
 - `alacritty`
@@ -99,6 +102,11 @@ The prompt also needs `jj` and `starship-jj` for the jj module:
 `cargo install --locked jj-cli starship-jj`
 
 Optional for zsh: `zsh-autosuggestions`, `zsh-syntax-highlighting`
+
+Drop-in CLI upgrades configured in shell rc files:
+- `cat` -> wrapper function that uses `bat --paging=never --style=plain` interactively and falls back to `cat` for pipes/stdin and classic `cat` flags (`-n`, `-A`, etc.)
+- `ls`/`ll`/`la`/`l` -> `eza ... --group-directories-first`
+- `cd` -> `zoxide` (`zoxide init <shell> --cmd cd`)
 
 
 # nvim install prequisites
